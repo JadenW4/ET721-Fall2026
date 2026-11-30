@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Uploader</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='imguploader_style.css') }}">
+</head>
+<body>
+    <h1 class="title">Uploader App by Jaden Wiltshire</h1>
+    <form id="uploadForm" action="{{ url_for('upload') }}" method="post" enctype="multipart/form-data">
+        <input type="file" name="image" id="imageInput" accept=".png,.jpg,.jpeg,.gif" required>
+        <button type="submit" class="btnupload">Upload Image</button>
+    </form>
+    <p id="message" role="status"></p>
+    <h2 class="subtitle">Gallery</h2>
+    <div class="gallery" id="gallery"></div>
+    <script src="{{ url_for('static', filename='imguploader_script.js') }}"></script>
+</body>
+</html>
