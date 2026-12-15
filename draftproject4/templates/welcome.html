@@ -1,0 +1,2 @@
+{% extends 'base.html' %}
+{% block content %}<h1>Welcome, {{ session.username }}!</h1><p>You have successfully signed in to StudySpace.</p><form action="{{ url_for('logout') }}" method="post"><input type="hidden" name="csrf" value="{{ session.csrf }}"><button>Log Out</button></form>{% endblock %}

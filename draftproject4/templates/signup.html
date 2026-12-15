@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Create Account</h1><p>Register to access StudySpace.</p>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+<form method="post"><input type="hidden" name="csrf" value="{{ session.csrf }}"><label for="username">Username</label><input id="username" name="username" autocomplete="username" maxlength="50" required><label for="password">Password (at least 8 characters)</label><input id="password" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required><button>Register</button></form><p>Already registered? <a href="{{ url_for('login') }}">Sign in</a></p>
+{% endblock %}
