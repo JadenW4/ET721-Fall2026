@@ -1,0 +1,20 @@
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_RANDOM_ROOT_PASSWORD: 'yes'
+      MYSQL_DATABASE: studyspace
+      MYSQL_USER: studyspace
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+    ports:
+      - '127.0.0.1:3306:3306'
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./setup_db.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'mysql -u studyspace -p"$$MYSQL_PASSWORD" studyspace -e "SELECT 1 FROM users LIMIT 1"']
+      interval: 5s
+      timeout: 5s
+      retries: 30
+volumes:
+  mysql_data:

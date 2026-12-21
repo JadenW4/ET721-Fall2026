@@ -1,0 +1,2 @@
+# Draft 1 — login only
+Run from this folder: `cp .env.example .env` (only if missing), set SECRET_KEY to a random value, `pip install -r requirements.txt`, `docker compose up -d --wait`, then `python app.py`. Open port 5001. MySQL uses port 3307 and its own studyspace_draft database. Register a new account. Files: app.py handles authentication, templates render forms and welcome, static styles the pages, setup_db.sql creates users, compose.yaml starts MySQL.
