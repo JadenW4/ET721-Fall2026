@@ -1,0 +1,41 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.0.2, pluggy-1.6.0 -- /opt/pyvenv/bin/python
+cachedir: .pytest_cache
+metadata: {'Python': '3.13.5', 'Platform': 'Linux-6.18.64-x86_64-with-glibc2.41', 'Packages': {'pytest': '9.0.2', 'pluggy': '1.6.0'}, 'Plugins': {'anyio': '4.13.0', 'ddtrace': '4.4.0', 'Faker': '40.1.2', 'asyncio': '1.3.0', 'cov': '7.0.0', 'json-report': '1.5.0', 'metadata': '3.1.1'}, 'PLATFORM': 'linux/amd64', 'CI': 'true'}
+rootdir: /mnt/data/Project3_Wiltshire_Updated
+plugins: anyio-4.13.0, ddtrace-4.4.0, Faker-40.1.2, asyncio-1.3.0, cov-7.0.0, json-report-1.5.0, metadata-3.1.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 30 items
+
+tests/api/test_api.py::test_getAllFruits_whenDatabaseHasFruits_returnsFruitsList PASSED [  3%]
+tests/api/test_api.py::test_addFruit_withValidData_returnsSuccessMessageAndFruitId PASSED [  6%]
+tests/api/test_api.py::test_home PASSED                                  [ 10%]
+tests/api/test_api.py::test_update_existing_fruit PASSED                 [ 13%]
+tests/api/test_api.py::test_update_missing_fruit PASSED                  [ 16%]
+tests/api/test_api.py::test_delete_existing_fruit PASSED                 [ 20%]
+tests/api/test_api.py::test_delete_missing_fruit PASSED                  [ 23%]
+tests/api/test_api.py::test_search_endpoint PASSED                       [ 26%]
+tests/api/test_api.py::test_search_no_results PASSED                     [ 30%]
+tests/api/test_api.py::test_metrics_endpoint PASSED                      [ 33%]
+tests/api/test_api.py::test_metrics_empty_inventory PASSED               [ 36%]
+tests/unit/test_models.py::test_createFruit_withValidData_createsFruitWithCorrectAttributes PASSED [ 40%]
+tests/unit/test_models.py::test_calculateTotalFruits_withFruitsList_returnsCorrectFruitCount PASSED [ 43%]
+tests/unit/test_models.py::test_calculateAverageQuantity_withFruitsList_returnsCorrectAverage PASSED [ 46%]
+tests/unit/test_models.py::test_identifyMostCommonFruit_withFruitsList_returnsMostFrequentFruit PASSED [ 50%]
+tests/unit/test_models.py::test_createFruit_withValidDetails_createsFruitSuccessfully PASSED [ 53%]
+tests/unit/test_models.py::test_createFruit_withInvalidName_raisesAssertionError PASSED [ 56%]
+tests/unit/test_models.py::test_createFruit_withNegativeQuantity_raisesAssertionError PASSED [ 60%]
+tests/unit/test_models.py::test_createFruit_withNonIntegerQuantity_raisesAssertionError PASSED [ 63%]
+tests/unit/test_models.py::test_short_name_is_rejected PASSED            [ 66%]
+tests/unit/test_models.py::test_serialize_includes_all_fields PASSED     [ 70%]
+tests/unit/test_models.py::test_total_fruits_empty PASSED                [ 73%]
+tests/unit/test_search.py::test_search_filters[filters0-2] PASSED        [ 76%]
+tests/unit/test_search.py::test_search_filters[filters1-1] PASSED        [ 80%]
+tests/unit/test_search.py::test_search_filters[filters2-2] PASSED        [ 83%]
+tests/unit/test_search.py::test_search_filters[filters3-2] PASSED        [ 86%]
+tests/unit/test_search.py::test_search_filters[filters4-1] PASSED        [ 90%]
+tests/unit/test_search.py::test_search_filters[filters5-1] PASSED        [ 93%]
+tests/unit/test_search.py::test_search_filters[filters6-0] PASSED        [ 96%]
+tests/unit/test_search.py::test_search_filters[filters7-3] PASSED        [100%]
+
+====================== 30 passed, 10527 warnings in 2.87s ======================

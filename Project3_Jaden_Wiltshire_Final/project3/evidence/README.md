@@ -1,0 +1,2 @@
+# Verification evidence — Jaden Wiltshire
+Actual local verification logs from December 21, 2026. Dependencies were recovered from the original uploaded environment, using portable Python source and the current runtime's typing_extensions. Python 3.13 / pytest 9.0.2. Older Werkzeug emitted deprecation warnings; the tests passed. These logs are not student terminal screenshots. Initial starter coverage is unknown. GitHub Actions has not been executed remotely.
